@@ -230,7 +230,6 @@ Market-Basket-Analysis/
 │
 ├── .gitignore
 ├── README.md
-
 ```
 
 **Note:** The large encoded transaction matrix is generated locally and excluded from version control to avoid uploading a very large file.
