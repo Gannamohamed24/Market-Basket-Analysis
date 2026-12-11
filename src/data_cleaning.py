@@ -12,7 +12,7 @@ def clean_data(df):
     # Remove cancelled invoices
     cancelled_invoices = df["InvoiceNo"].astype(str).str.startswith("C")
 
-    cancelled_count = cancelled_invoices.sum()
+    cancelled_count = df.loc[cancelled_invoices, "InvoiceNo"].nunique()
 
     df = df[~cancelled_invoices]
 
@@ -21,20 +21,20 @@ def clean_data(df):
     # Remove negative quantities
     invalid_quantities = df["Quantity"] <= 0
 
-    negative_count = invalid_quantities.sum()
+    invalid_quantity_count = invalid_quantities.sum()
 
     df = df[~invalid_quantities]
 
-    print("Removed Negative Quantities:", negative_count)
+    print("Removed Negative Quantities:", invalid_quantity_count)
 
     # Remove non-positive prices
     invalid_prices = df["UnitPrice"] <= 0
 
-    price_count = invalid_prices.sum()
+    invalid_price_count = invalid_prices.sum()
 
     df = df[~invalid_prices]
 
-    print("Removed Non-positive Prices:", price_count)
+    print("Removed Non-positive Prices:", invalid_price_count)
 
     # Remove missing product descriptions
     missing_desc_count = df["Description"].isnull().sum()
@@ -80,7 +80,7 @@ def filter_products(df):
 
     df = df.loc[~excluded_products].copy()
 
-    df.reset_index(drop=True)
+    df = df.reset_index(drop=True)
 
     print("Removed Non-product Rows:", removed_count)
     print("Remaining Rows:", len(df))

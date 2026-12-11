@@ -1,8 +1,7 @@
 from mlxtend.frequent_patterns import apriori
 
+
 # Find frequent itemsets using the Apriori algorithm
-
-
 def find_frequent_itemsets(encoded_df, min_support=0.01):
 
     print("\n========== FREQUENT ITEMSETS ==========")

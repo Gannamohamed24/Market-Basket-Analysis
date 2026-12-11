@@ -50,7 +50,7 @@ def explore_data(df):
     print(df["CustomerID"].nunique())
 
     print("\nCancelled Invoices:")
-    print(df["InvoiceNo"].astype(str).str.startswith("C").sum())
+    print(df[df["InvoiceNo"].astype(str).str.startswith("C")]["InvoiceNo"].nunique())
 
     print("\nNegative Quantities:")
     print((df["Quantity"] < 0).sum())
@@ -77,8 +77,9 @@ def inspect_products(df):
     # Inspect all non-numeric stock codes
     print("\nAll Non-numeric Stock Codes:")
 
-    non_numeric = df[~df["StockCode"].astype(str).str.isnumeric()]
-
+    non_numeric = df[
+        df["StockCode"].notna() & ~df["StockCode"].astype(str).str.isnumeric()
+    ]
     non_numeric_products = (
         non_numeric.groupby(["StockCode", "Description"])
         .size()
